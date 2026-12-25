@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevYug • Web development portfolio</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1100px;padding:5vw;background:#091119;color:#edfaff;font:17px/1.6 system-ui}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+strong,small,a{color:#6deedb}small,strong{font:bold 14px monospace;letter-spacing:.12em}header{border-bottom:1px solid #29424f;padding-bottom:24px}
+h1{font-size:clamp(42px,7vw,88px);line-height:1.03;letter-spacing:-.06em;margin:.55em 0}p{color:#b1c4d4;max-width:60ch}section{margin:52px 0}
+article{padding:clamp(18px,4vw,42px);border-radius:22px;border:1px solid #29424f;background:linear-gradient(130deg,#12293c,#0b1923)}
+button,.cta{background:#6deedb;color:#081923;padding:12px 18px;border-radius:10px;font:600 16px system-ui;border:none;text-decoration:none;cursor:pointer}
+label{display:block;margin:18px 0}input{accent-color:#6deedb;width:100%}output{display:block;font:bold clamp(22px,4vw,40px) monospace;color:#ffdb7a}
+</style>
+<header><strong>&lt;/&gt; DEVYUG</strong><nav><a href="#project">Case study</a><a href="#demo">Demo</a><a href="https://devyug-html.coatedshore9.chatgpt.site/#work">Request a quote ↗</a></nav></header>
+<main><section><small>WEB DEVELOPMENT / PORTFOLIO</small><h1>Learn a concept.<br>Run it right away.</h1>
+<p>I build responsive websites and interactive practice tools. My flagship project helps Hindi-speaking students try code on a phone before setting up a development environment.</p>
+<a class="cta" href="https://devyug-html.coatedshore9.chatgpt.site/">Open DevYug AI Studio ↗</a></section>
+<article id="project"><small>01 / CASE STUDY</small><h2>From short video to working project</h2>
+<p>A student can follow a lesson, edit a page, preview it and export their work. The browser handles code execution. A separate API handles signed-in saves and private questions.</p>
+<p>Try the Python lab with a missing colon, then fix it and run again. The browser worker has a time limit so a runaway loop can be stopped.</p>
+<nav><a href="https://devyug-html.coatedshore9.chatgpt.site/#python">Python lab ↗</a><a href="https://devyug-html.coatedshore9.chatgpt.site/#projects">Web editor ↗</a><a href="https://devyug-html.coatedshore9.chatgpt.site/#security">Security lab ↗</a></nav></article>
+<section id="demo"><small>02 / INTERACTIVE BUSINESS DEMO</small><h2>Plan a photo editing job</h2>
+<p>Adjust the workload to see how much studio time to reserve. Estimates include 20 minutes for export and review.</p>
+<label>Photos · <b id="count"></b><input type="range" min="1" max="300" value="40" id="photos"></label>
+<label>Minutes per photo · <b id="rate"></b><input type="range" min="1" max="30" value="4" id="minutes"></label>
+<output id="result" aria-live="polite"></output></section>
+<article><small>03 / WORK WITH DEVYUG</small><h2>Need a portfolio or business site?</h2><p>Share your scope, timeline and budget through the Studio enquiry form. Sign in to read the reply.</p><a class="cta" href="https://devyug-html.coatedshore9.chatgpt.site/#work">Discuss a project ↗</a></article></main>
+<script>
+const byId = id => document.getElementById(id)
+function estimate() {
+  const photos = byId('photos').valueAsNumber
+  const minutes = byId('minutes').valueAsNumber
+  const total = photos * minutes + 20
+  byId('count').textContent = photos
+  byId('rate').textContent = minutes
+  byId('result').textContent = Math.floor(total / 60) + ' h ' + total % 60 + ' min'
+}
+document.addEventListener('input', estimate)
+estimate()
+</script></html>
